@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", Georgia, serif;
+  --font-ornate: "Cinzel Decorative", "Cinzel", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-void: #050506;
+  --color-abyss: #0a0a0d;
+  --color-obsidian: #111116;
+  --color-ash-line: #1f1f27;
+  --color-ash-muted: #7a7a86;
+  --color-bone: #edeae4;
+  --color-blood: #b91c1c;
+  --color-blood-bright: #dc2626;
+  --color-blood-dark: #5c0c0c;
+}
+
+:root {
+  color-scheme: dark;
+  --void: #050506;
+  --abyss: #0a0a0d;
+  --crimson: #b91c1c;
+  --crimson-glow: rgba(185, 28, 28, 0.42);
+  --bone: #edeae4;
+}
+
+html {
+  background-color: var(--void);
+  color: var(--bone);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  scroll-padding-top: 84px;
+}
+
+body {
+  background-color: var(--void);
+  color: var(--bone);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #050506;
+}
+::-webkit-scrollbar-thumb {
+  background: #271316;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #7f1d1d;
+}
+
+/* Subtle 35mm film grain overlay */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+/* Restrained cinema-grade red typography glow */
+.title-crimson-glow {
+  text-shadow:
+    0 2px 24px rgba(185, 28, 28, 0.42),
+    0 0 64px rgba(127, 29, 29, 0.35),
+    0 10px 40px rgba(0, 0, 0, 0.95);
+}
+
+.cta-blood-glow {
+  box-shadow:
+    0 0 28px rgba(185, 28, 28, 0.32),
+    0 10px 30px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.cta-blood-glow:hover {
+  box-shadow:
+    0 0 42px rgba(220, 38, 38, 0.52),
+    0 14px 36px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Volumetric CSS fog drift */
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-6%, 0, 0) scale(1.06);
+  }
+  50% {
+    transform: translate3d(5%, -2%, 0) scale(1.12);
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0) scale(1.06);
+  }
+}
+
+@keyframes fogDriftReverse {
+  0% {
+    transform: translate3d(5%, 0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-7%, 2%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate3d(5%, 0, 0) scale(1.1);
+  }
+}
+
+@keyframes heroBreath {
+  0%, 100% {
+    transform: scale(1.03);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes subtleFlicker {
+  0%, 18%, 22%, 62%, 64%, 100% {
+    opacity: 1;
+  }
+  20%, 63% {
+    opacity: 0.78;
+  }
+}
+
+@keyframes pulseLine {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scaleY(0.82);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1.05);
+  }
+}
+
+.fog-layer-1 {
+  animation: fogDriftSlow 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.fog-layer-2 {
+  animation: fogDriftReverse 36s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-ken-burns {
+  animation: heroBreath 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+.lantern-flicker {
+  animation: subtleFlicker 7s ease-in-out infinite;
+}
+
+.scroll-indicator-line {
+  animation: pulseLine 2.4s ease-in-out infinite;
+  transform-origin: top;
+}
+
+/* Scroll reveal utility */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+.reveal-delay-5 { transition-delay: 400ms; }
+
+/* Subtle desktop-only custom cursor */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .fog-layer-1,
+  .fog-layer-2,
+  .hero-ken-burns,
+  .lantern-flicker,
+  .scroll-indicator-line {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

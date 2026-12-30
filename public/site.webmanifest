@@ -1,0 +1,16 @@
+{
+  "name": "ASH HORROR — @ash_horror.x",
+  "short_name": "ASH HORROR",
+  "description": "Enter If You Dare — Official horror storytelling website for @ash_horror.x.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050506",
+  "theme_color": "#b91c1c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
